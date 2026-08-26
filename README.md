@@ -5,7 +5,7 @@ A professional end-to-end Formula 1 Analytics Platform built using modern **Data
 ---
 
 ## 🚀 Tech Stack
-
+ 
 - Python
 - PostgreSQL
 - FastF1 API
