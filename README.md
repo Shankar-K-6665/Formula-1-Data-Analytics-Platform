@@ -232,12 +232,35 @@ CALCULATE(
 ## 📁 Project Structure
 
 ```text
-Formula 1 Data Analytics Platform/
+Formula-1-Data-Analytics-Platform/
 │
 ├── data/
-│   └── raw/
+│   ├── raw/
+│   └── processed/
+│
+├── etl/
+│   ├── database.py
+│   ├── extract_circuits.py
+│   ├── extract_constructors.py
+│   ├── extract_drivers.py
+│   ├── extract_race_results.py
+│   ├── extract_races.py
+│   ├── extract_seasons.py
+│   ├── load_dimensions.py
+│   ├── load_race_results.py
+│   └── load_races.py
+│
+├── notebooks/
+│   └── Data_Exploration.ipynb
 │
 ├── sql/
+│   ├── 01_schema.sql
+│   ├── 02_constraints.sql
+│   ├── 03_indexes.sql
+│   ├── 04_views.sql
+│   ├── 05_queries.sql
+│   ├── 06_data_quality.sql
+│   ├── 07_analysis_queries.sql
 │   ├── 08_driver_championship.sql
 │   ├── 09_constructor_championship.sql
 │   ├── 10_driver_performance.sql
@@ -249,9 +272,10 @@ Formula 1 Data Analytics Platform/
 │   └── 16_final_verification.sql
 │
 ├── src/
-│   ├── db_connection.py
-│   └── analysis.py
+│   ├── analysis.py
+│   └── db_connection.py
 │
+├── Formula 1 Data Analytics Platform.pbix
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -264,8 +288,8 @@ Formula 1 Data Analytics Platform/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/Shankar-K-6665/F1-Analytics-Platform.git
-cd F1-Analytics-Platform
+git clone https://github.com/Shankar-K-6665/Formula-1-Data-Analytics-Platform.git
+cd Formula-1-Data-Analytics-Platform
 ```
 
 ### Create Virtual Environment
