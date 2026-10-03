@@ -1,159 +1,349 @@
-## 🏎️ Formula 1 Analytics Platform
+# 🏎️ Formula 1 Data Analytics Platform
 
-A professional end-to-end Formula 1 Analytics Platform built using modern **Data Engineering, Business Intelligence, Machine Learning, and AI technologies**.
- 
----
-
-## 🚀 Tech Stack
- 
-- Python
-- PostgreSQL
-- FastF1 API
-- Jolpica Ergast API
-- Pandas
-- SQLAlchemy
-- Power BI
-- Streamlit
-- Machine Learning
-- Git & GitHub
+An end-to-end Formula 1 analytics project built using **Python, PostgreSQL, Advanced SQL, and Power BI**. The project processes historical F1 race data through an ETL pipeline, stores it in a structured PostgreSQL database, performs analytical SQL queries, and presents the results through an interactive Power BI dashboard.
 
 ---
 
-```
-A professional end-to-end Formula 1 Analytics Platform built using modern Data Engineering, Business Intelligence, Machine Learning, and AI technologies.
+## 📌 Project Overview
 
-## 🚀 Tech Stack
-Python
+The platform analyzes:
+
+* Driver performance
+* Constructor performance
+* Championship points
+* Wins and podiums
+* Race results
+* DNFs and reliability
+* Grid vs. finish performance
+* Fastest-lap performance
+* Season trends
+* Driver–constructor relationships
+
+### Data Flow
+
+```text
+Raw F1 Data
+     ↓
+Python ETL
+     ↓
 PostgreSQL
-FastF1 API
-Jolpica Ergast API
-Pandas
-SQLAlchemy
+     ↓
+Advanced SQL Analysis
+     ↓
 Power BI
-Streamlit
-Machine Learning
-Git & GitHub
+     ↓
+Interactive Dashboard
+```
 
-(Add F1 SQL and Python analytics)
-## 📂 Project Structure
-F1-Analytics-Platform/
+---
+
+## 🛠️ Tech Stack
+
+* **Python**
+* **Pandas**
+* **PostgreSQL**
+* **Advanced SQL**
+* **psycopg2**
+* **python-dotenv**
+* **Power BI**
+* **DAX**
+* **Git & GitHub**
+
+---
+
+## 🗄️ Database Design
+
+The PostgreSQL database uses a **dimensional analytical model**.
+
+### Dimension Tables
+
+* `dim_driver`
+* `dim_constructor`
+* `dim_circuit`
+* `dim_season`
+* `dim_race`
+
+### Fact Table
+
+* `fact_race_result`
+
+The fact table contains:
+
+* Driver
+* Constructor
+* Race
+* Grid position
+* Finish position
+* Points
+* Race status
+* Fastest-lap information
+
+---
+
+## 🔄 ETL Pipeline
+
+The Python ETL pipeline performs:
+
+1. Data extraction
+2. Data cleaning
+3. Data transformation
+4. Data validation
+5. Dimension loading
+6. Fact loading
+7. Database verification
+
+---
+
+## 📊 SQL Analytics
+
+Advanced PostgreSQL queries are used for:
+
+* Driver championship analysis
+* Constructor championship analysis
+* Driver performance
+* Reliability and DNF analysis
+* Grid vs. finish analysis
+* Fastest-lap analysis
+* Season analysis
+* Ranking and window-function analysis
+* Data-quality validation
+
+### SQL Techniques
+
+* JOINs
+* CTEs
+* Aggregations
+* CASE statements
+* Subqueries
+* Window functions
+* Ranking
+
+---
+
+## 📈 Power BI Dashboard
+
+The Power BI dashboard provides interactive Formula 1 analysis.
+
+### Key Metrics
+
+* Total Drivers
+* Total Races
+* Total Wins
+* Total Podiums
+* Total Points
+* Total DNFs
+
+### Main Analysis
+
+* Championship points by season
+* Top drivers by points
+* Top drivers by wins
+* Top drivers by podiums
+* Constructor championship performance
+* Constructor reliability
+* Average finish position
+* Grid vs. finish performance
+* Driver performance comparison
+* Driver–constructor relationships
+* Country-level wins
+* Historical championship progression
+
+### Advanced Visualizations
+
+* Decomposition Tree
+* Sankey Diagram
+* Sunburst
+* Chord Diagram
+* Radar / Polar Chart
+* Tachometer
+* Dynamic KPI
+* Bullet Chart
+* Geographic Map
+* Animated Bar Chart Race
+
+### Filters
+
+* Season
+* Driver
+* Constructor
+* Circuit
+
+---
+
+## 🧮 Key DAX Measures
+
+### Total Points
+
+```DAX
+Total Points =
+SUM('public fact_race_result'[points])
+```
+
+### Total Races
+
+```DAX
+Total Races =
+DISTINCTCOUNT('public fact_race_result'[race_id])
+```
+
+### Total Drivers
+
+```DAX
+Total Drivers =
+DISTINCTCOUNT('public fact_race_result'[driver_id])
+```
+
+### Total Wins
+
+```DAX
+Total Wins =
+CALCULATE(
+    COUNTROWS('public fact_race_result'),
+    'public fact_race_result'[finish_position] = 1
+)
+```
+
+### Total Podiums
+
+```DAX
+Total Podiums =
+CALCULATE(
+    COUNTROWS('public fact_race_result'),
+    'public fact_race_result'[finish_position] <= 3
+)
+```
+
+### Total DNFs
+
+```DAX
+Total DNFs =
+CALCULATE(
+    COUNTROWS('public fact_race_result'),
+    NOT CONTAINSSTRING(
+        'public fact_race_result'[status],
+        "Lap"
+    ),
+    'public fact_race_result'[status] <> "Finished"
+)
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+Formula 1 Data Analytics Platform/
 │
 ├── data/
-│   ├── processed/
 │   └── raw/
-│       ├── circuits.csv
-│       ├── constructors.csv
-│       ├── drivers.csv
-│       ├── race_results.csv
-│       ├── races.csv
-│       └── seasons.csv
-│
-├── etl/
-│   ├── database.py
-│   ├── extract_circuits.py
-│   ├── extract_constructors.py
-│   ├── extract_drivers.py
-│   ├── extract_race_results.py
-│   ├── extract_races.py
-│   ├── extract_seasons.py
-│   ├── load_dimensions.py
-│   ├── load_race_results.py
-│   └── load_races.py
-│
-├── notebooks/
-│   └── Data_Exploration.ipynb
 │
 ├── sql/
-│   ├── 01_schema.sql
-│   ├── 02_constraints.sql
-│   ├── 03_indexes.sql
-│   ├── 04_views.sql
-│   ├── 05_queries.sql
-│   ├── 06_data_quality.sql
-│   └── 07_analysis_queries.sql
+│   ├── 08_driver_championship.sql
+│   ├── 09_constructor_championship.sql
+│   ├── 10_driver_performance.sql
+│   ├── 11_reliability_analysis.sql
+│   ├── 12_grid_vs_finish.sql
+│   ├── 13_fastest_lap_analysis.sql
+│   ├── 14_season_analysis.sql
+│   ├── 15_window_functions.sql
+│   └── 16_final_verification.sql
 │
 ├── src/
 │   ├── db_connection.py
 │   └── analysis.py
 │
-├── .gitignore
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+└── .gitignore
+```
 
-## 📈 Current Status
-Project Setup                 ✅
-F1 API Extraction             ✅
-Raw Data Generation           ✅
-PostgreSQL Database           ✅
-Database Schema               ✅
-Constraints & Indexes         ✅
-Dimension ETL                 ✅
-Race ETL                      ✅
-Race Result ETL               ✅
-13,069 Race Results Loaded    ✅
-SQL Analytics                 ✅
-Data Quality Checks           ✅
-Python Analysis               ✅
-Jupyter Analysis              ✅
+---
 
-Power BI Dashboard            ⏳
-Advanced Analytics            ⏳
-Machine Learning              ⏳
-Streamlit Application         ⏳
+## 🚀 Setup
 
-## 📊 SQL Analysis
-The project includes SQL analysis for:
+### Clone Repository
 
-Top 10 drivers by total points
-Top 10 constructors by total points
-Number of races by season
-Top 10 drivers by race wins
-Top 10 drivers by average finish position
+```bash
+git clone https://github.com/Shankar-K-6665/F1-Analytics-Platform.git
+cd F1-Analytics-Platform
+```
 
-## 🐍 Python Analysis
-Python connects to PostgreSQL and executes analytical queries using Pandas.
+### Create Virtual Environment
 
-## 🔍 Data Quality
-Data quality checks include:
+```bash
+python -m venv venv
+```
 
-Duplicate race results
-Missing drivers
-Missing constructors
-Missing races
-NULL points
-NULL finish positions
-Invalid points
-Invalid grid positions
-Invalid finish positions
+**Windows:**
 
-## 🎯 Project Goal
-Data Extraction
-      ↓
-Data Transformation
-      ↓
-PostgreSQL Data Warehouse
-      ↓
-Data Quality Validation
-      ↓
-SQL Analytics
-      ↓
-Python Analysis
-      ↓
-Power BI Dashboard
-      ↓
-Advanced Analytics
-      ↓
-Machine Learning
-      ↓
-Streamlit Application
+```bash
+venv\Scripts\activate
+```
 
-## 🚀 Future Enhancements
-Power BI Dashboard
-      ↓
-Advanced F1 Performance Analytics
-      ↓
-Machine Learning Predictions
-      ↓
-AI-Powered Race Insights
-      ↓
-Interactive Streamlit Application
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Create PostgreSQL Database
+
+```sql
+CREATE DATABASE f1_analytics;
+```
+
+### Configure Environment Variables
+
+Create a `.env` file:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=f1_analytics
+DB_USER=postgres
+DB_PASSWORD=your_password
+```
+
+> **Note:** Do not commit `.env` or database credentials to GitHub.
+
+### Run ETL
+
+Execute the Python ETL scripts to load the PostgreSQL database.
+
+### Run SQL Analysis
+
+Execute the SQL files from the `sql/` directory.
+
+### Connect Power BI
+
+Connect Power BI to:
+
+```text
+PostgreSQL → f1_analytics
+```
+
+Load the required tables and open the Power BI report.
+
+---
+
+## 🔍 Data Validation
+
+The project includes validation for:
+
+* Missing driver references
+* Missing constructor references
+* Missing race references
+* Invalid finishing positions
+* Referential integrity
+* Duplicate records
+* Fact and dimension consistency
+
+---
+
+## 👨‍💻 Author
+
+**Shankar K.**
+
+B.E. Artificial Intelligence & Machine Learning
+
+GitHub: https://github.com/Shankar-K-6665
