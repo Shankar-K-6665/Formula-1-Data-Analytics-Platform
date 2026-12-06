@@ -2,6 +2,8 @@
 
 An end-to-end Formula 1 analytics project built using **Python, PostgreSQL, Advanced SQL, and Power BI**. The project processes historical F1 race data through an ETL pipeline, stores it in a structured PostgreSQL database, performs analytical SQL queries, and presents the results through an interactive Power BI dashboard.
 
+
+[DashBoard View](https://github.com/Shankar-K-6665/Formula-1-Data-Analytics-Platform/blob/main/Power%20BI/Screenshot's/F1_Race_Data_01.png)
 ---
 
 ## 📌 Project Overview
